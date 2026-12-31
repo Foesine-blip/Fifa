@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FIFA / EA Sports FC - Officiële Fansite</title>
+    <style>
+        /* Algemene opmaak */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #0d1117;
+            color: #ffffff;
+            line-height: 1.6;
+        }
+
+        /* Navigatiebalk */
+        header {
+            background-color: #161b22;
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #00ff87;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 900;
+            letter-spacing: 2px;
+            color: #ffffff;
+        }
+
+        .logo span {
+            color: #00ff87;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+        }
+
+        nav a {
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #00ff87;
+        }
+
+        /* Hero / Hoofdbanner */
+        .hero {
+            height: 75vh;
+            background: linear-gradient(rgba(13, 17, 23, 0.7), rgba(13, 17, 23, 0.9)), 
+                        url('https://unsplash.com') center/cover no-repeat;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-size: 56px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+            letter-spacing: 2px;
+        }
+
+        .hero p {
+            font-size: 20px;
+            max-width: 600px;
+            margin-bottom: 30px;
+            color: #c9d1d9;
+        }
+
+        .btn {
+            background-color: #00ff87;
+            color: #0d1117;
+            padding: 15px 35px;
+            font-size: 18px;
+            font-weight: bold;
+            text-decoration: none;
+            border-radius: 5px;
+            text-transform: uppercase;
+            transition: transform 0.2s, background-color 0.2s;
+        }
+
+        .btn:hover {
+            background-color: #00cc6a;
+            transform: scale(1.05);
+        }
+
+        /* Secties */
+        section {
+            padding: 60px 50px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h2 {
+            font-size: 36px;
+            margin-bottom: 40px;
+            text-align: center;
+            text-transform: uppercase;
+            border-bottom: 3px solid #00ff87;
+            display: inline-block;
+            padding-bottom: 10px;
+        }
+
+        .section-title {
+            text-align: center;
+        }
+
+        /* Kaarten (Spelmodi & Nieuws) */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background-color: #161b22;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid #30363d;
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            border-color: #00ff87;
+        }
+
+        .card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .card-content {
+            padding: 25px;
+        }
+
+        .card h3 {
+            font-size: 24px;
+            margin-bottom: 10px;
+            color: #00ff87;
+        }
+
+        .card p {
+            color: #8b949e;
+            font-size: 15px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #161b22;
+            text-align: center;
+            padding: 30px;
+            margin-top: 50px;
+            border-top: 1px solid #30363d;
+            color: #8b949e;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigatie -->
+    <header>
+        <div class="logo">FIFA <span>26</span></div>
+        <nav>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#spelmodi">Spelmodi</a></li>
+                <li><a href="#nieuws">Nieuws</a></li>
+                <li><a href="#toernooien">Toernooien</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hoofdbanner -->
+    <div class="hero" id="home">
+        <h1>Welkom in het Stadion</h1>
+        <p>Beleef de ultieme voetbalervaring. Stel je droomteam samen, domineer het veld en word een legende.</p>
+        <a href="#spelmodi" class="btn">Ontdek de Game</a>
+    </div>
+
+    <!-- Spelmodi Sectie -->
+    <section id="spelmodi">
+        <div class="section-title">
+            <h2>Populaire Spelmodi</h2>
+        </div>
+        <div class="grid">
+            <div class="card">
+                <img src="https://unsplash.com" alt="Ultimate Team">
+                <div class="card-content">
+                    <h3>Ultimate Team</h3>
+                    <p>Verzamel duizenden spelers uit heden en verleden en bouw jouw ultieme elftal om online de strijd aan te gaan.</p>
+                </div>
+            </div>
+            <div class="card">
+                <img src="https://unsplash.com" alt="Carrièremodus">
+                <div class="card-content">
+                    <h3>Carrièremodus</h3>
+                    <p>Leid je favoriete club naar de top als manager, of creëer je eigen speler en win de Ballon d'Or.</p>
+                </div>
+            </div>
+            <div class="card">
+                <img src="https://unsplash.com" alt="Clubs">
+                <div class="card-content">
+                    <h3>Clubs & Volta</h3>
+                    <p>Speel samen met je vrienden in één team op het grote veld of laat je skills zien op straat.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Laatste Nieuws Sectie -->
+    <section id="nieuws">
+        <div class="section-title">
+            <h2>Laatste Nieuws</h2>
+        </div>
+        <div class="grid">
+            <div class="card">
+                <div class="card-content">
+                    <h3>Team of the Week (TOTW)</h3>
+                    <p>Bekijk welke spelers deze week een flinke upgrade hebben verdiend na hun topprestaties in de competitie.</p>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-content">
+                    <h3>Nieuwe Patch Notes</h3>
+                    <p>Lees alles over de nieuwste gameplay-aanpassingen, verbeterde keepers en nieuwe stadions in de laatste update.</p>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-content">
+                    <h3>eDivisie & Wereldbeker</h3>
+                    <p>Volg de beste eSporters ter wereld terwijl ze strijden om de felbegeerde wereldtitel.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 FIFA / EA Sports FC Fansite. Dit is een zelfgemaakt project.</p>
+    </footer>
+
+</body>
+</html>
