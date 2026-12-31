@@ -3,263 +3,239 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FIFA / EA Sports FC - Officiële Fansite</title>
+    <title>FIFA Penalty Shootout</title>
     <style>
-        /* Algemene opmaak */
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            user-select: none;
         }
 
         body {
-            background-color: #0d1117;
+            background-color: #0b0e14;
             color: #ffffff;
-            line-height: 1.6;
-        }
-
-        /* Navigatiebalk */
-        header {
-            background-color: #161b22;
-            padding: 20px 50px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-bottom: 2px solid #00ff87;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-        }
-
-        .logo {
-            font-size: 28px;
-            font-weight: 900;
-            letter-spacing: 2px;
-            color: #ffffff;
-        }
-
-        .logo span {
-            color: #00ff87;
-        }
-
-        nav ul {
-            list-style: none;
-            display: flex;
-            gap: 30px;
-        }
-
-        nav a {
-            color: #ffffff;
-            text-decoration: none;
-            font-weight: 600;
-            transition: color 0.3s;
-        }
-
-        nav a:hover {
-            color: #00ff87;
-        }
-
-        /* Hero / Hoofdbanner */
-        .hero {
-            height: 75vh;
-            background: linear-gradient(rgba(13, 17, 23, 0.7), rgba(13, 17, 23, 0.9)), 
-                        url('https://unsplash.com') center/cover no-repeat;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
             text-align: center;
-            padding: 0 20px;
+            padding: 20px;
         }
 
-        .hero h1 {
-            font-size: 56px;
+        h1 {
+            color: #00ff87;
             text-transform: uppercase;
-            margin-bottom: 15px;
-            letter-spacing: 2px;
+            margin-bottom: 10px;
+            font-size: 28px;
         }
 
-        .hero p {
+        .scorebord {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            background-color: #161c28;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px auto;
+            max-width: 400px;
+            border: 1px solid #00ff87;
             font-size: 20px;
-            max-width: 600px;
-            margin-bottom: 30px;
-            color: #c9d1d9;
+            font-weight: bold;
         }
 
-        .btn {
-            background-color: #00ff87;
-            color: #0d1117;
-            padding: 15px 35px;
+        .veld {
+            background: linear-gradient(#1b5e20, #2e7d32);
+            border: 4px solid #ffffff;
+            border-radius: 10px;
+            max-width: 400px;
+            height: 320px;
+            margin: 0 auto;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Het doel */
+        .doel {
+            width: 80%;
+            height: 110px;
+            border: 5px solid #ffffff;
+            border-bottom: none;
+            margin: 20px auto 0;
+            position: relative;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        /* De keeper */
+        .keeper {
+            width: 45px;
+            height: 65px;
+            background-color: #ff3b30;
+            border-radius: 8px;
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            transition: all 0.4s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 12px;
+        }
+
+        /* De bal */
+        .bal {
+            width: 30px;
+            height: 30px;
+            background-color: #ffffff;
+            border-radius: 50%;
+            border: 3px solid #000000;
+            position: absolute;
+            bottom: 25px;
+            left: 50%;
+            transform: translateX(-50%);
+            transition: all 0.5s ease;
+        }
+
+        .bericht {
+            margin: 15px 0;
             font-size: 18px;
             font-weight: bold;
-            text-decoration: none;
-            border-radius: 5px;
-            text-transform: uppercase;
-            transition: transform 0.2s, background-color 0.2s;
+            min-height: 27px;
+            color: #00ff87;
         }
 
-        .btn:hover {
-            background-color: #00cc6a;
-            transform: scale(1.05);
-        }
-
-        /* Secties */
-        section {
-            padding: 60px 50px;
-            max-width: 1200px;
+        /* Schietknoppen */
+        .knoppen {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            max-width: 400px;
             margin: 0 auto;
         }
 
-        h2 {
-            font-size: 36px;
-            margin-bottom: 40px;
-            text-align: center;
+        button {
+            flex: 1;
+            padding: 15px 10px;
+            font-size: 16px;
+            font-weight: bold;
             text-transform: uppercase;
-            border-bottom: 3px solid #00ff87;
-            display: inline-block;
-            padding-bottom: 10px;
+            background-color: #00ff87;
+            color: #0b0e14;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
         }
 
-        .section-title {
-            text-align: center;
+        button:active {
+            transform: scale(0.95);
         }
 
-        /* Kaarten (Spelmodi & Nieuws) */
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 30px;
-        }
-
-        .card {
-            background-color: #161b22;
-            border-radius: 10px;
-            overflow: hidden;
-            border: 1px solid #30363d;
-            transition: transform 0.3s;
-        }
-
-        .card:hover {
-            transform: translateY(-10px);
-            border-color: #00ff87;
-        }
-
-        .card img {
-            width: 100%;
-            height: 200px;
-            object-fit: cover;
-        }
-
-        .card-content {
-            padding: 25px;
-        }
-
-        .card h3 {
-            font-size: 24px;
-            margin-bottom: 10px;
-            color: #00ff87;
-        }
-
-        .card p {
-            color: #8b949e;
-            font-size: 15px;
-        }
-
-        /* Footer */
-        footer {
-            background-color: #161b22;
-            text-align: center;
-            padding: 30px;
-            margin-top: 50px;
-            border-top: 1px solid #30363d;
-            color: #8b949e;
+        button:disabled {
+            background-color: #444;
+            color: #888;
         }
     </style>
 </head>
 <body>
 
-    <!-- Navigatie -->
-    <header>
-        <div class="logo">FIFA <span>26</span></div>
-        <nav>
-            <ul>
-                <li><a href="#home">Home</a></li>
-                <li><a href="#spelmodi">Spelmodi</a></li>
-                <li><a href="#nieuws">Nieuws</a></li>
-                <li><a href="#toernooien">Toernooien</a></li>
-            </ul>
-        </nav>
-    </header>
+    <h1>FIFA Penalty Cup</h1>
+    <p>Kies een hoek om te schieten!</p>
 
-    <!-- Hoofdbanner -->
-    <div class="hero" id="home">
-        <h1>Welkom in het Stadion</h1>
-        <p>Beleef de ultieme voetbalervaring. Stel je droomteam samen, domineer het veld en word een legende.</p>
-        <a href="#spelmodi" class="btn">Ontdek de Game</a>
+    <div class="scorebord">
+        <div>Goals: <span id="goals">0</span></div>
+        <div>Schoten: <span id="schoten">0</span>/5</div>
     </div>
 
-    <!-- Spelmodi Sectie -->
-    <section id="spelmodi">
-        <div class="section-title">
-            <h2>Populaire Spelmodi</h2>
+    <div class="veld">
+        <div class="doel">
+            <div class="keeper" id="keeper">GK</div>
         </div>
-        <div class="grid">
-            <div class="card">
-                <img src="https://unsplash.com" alt="Ultimate Team">
-                <div class="card-content">
-                    <h3>Ultimate Team</h3>
-                    <p>Verzamel duizenden spelers uit heden en verleden en bouw jouw ultieme elftal om online de strijd aan te gaan.</p>
-                </div>
-            </div>
-            <div class="card">
-                <img src="https://unsplash.com" alt="Carrièremodus">
-                <div class="card-content">
-                    <h3>Carrièremodus</h3>
-                    <p>Leid je favoriete club naar de top als manager, of creëer je eigen speler en win de Ballon d'Or.</p>
-                </div>
-            </div>
-            <div class="card">
-                <img src="https://unsplash.com" alt="Clubs">
-                <div class="card-content">
-                    <h3>Clubs & Volta</h3>
-                    <p>Speel samen met je vrienden in één team op het grote veld of laat je skills zien op straat.</p>
-                </div>
-            </div>
-        </div>
-    </section>
+        <div class="bal" id="bal"></div>
+    </div>
 
-    <!-- Laatste Nieuws Sectie -->
-    <section id="nieuws">
-        <div class="section-title">
-            <h2>Laatste Nieuws</h2>
-        </div>
-        <div class="grid">
-            <div class="card">
-                <div class="card-content">
-                    <h3>Team of the Week (TOTW)</h3>
-                    <p>Bekijk welke spelers deze week een flinke upgrade hebben verdiend na hun topprestaties in de competitie.</p>
-                </div>
-            </div>
-            <div class="card">
-                <div class="card-content">
-                    <h3>Nieuwe Patch Notes</h3>
-                    <p>Lees alles over de nieuwste gameplay-aanpassingen, verbeterde keepers en nieuwe stadions in de laatste update.</p>
-                </div>
-            </div>
-            <div class="card">
-                <div class="card-content">
-                    <h3>eDivisie & Wereldbeker</h3>
-                    <p>Volg de beste eSporters ter wereld terwijl ze strijden om de felbegeerde wereldtitel.</p>
-                </div>
-            </div>
-        </div>
-    </section>
+    <div class="bericht" id="bericht">Klaar voor de aftrap...</div>
 
-    <!-- Footer -->
-    <footer>
-        <p>&copy; 2026 FIFA / EA Sports FC Fansite. Dit is een zelfgemaakt project.</p>
-    </footer>
+    <div class="knoppen">
+        <button onclick="schiet('links')" id="btnLinks">Links</button>
+        <button onclick="schiet('midden')" id="btnMidden">Midden</button>
+        <button onclick="schiet('rechts')" id="btnRechts">Rechts</button>
+    </div>
+
+    <script>
+        let goals = 0;
+        let schoten = 0;
+        const opties = ['links', 'midden', 'rechts'];
+
+        function schiet(richting) {
+            if (schoten >= 5) {
+                resetSpel();
+                return;
+            }
+
+            schoten++;
+            document.getElementById('schoten').innerText = schoten;
+            zetKnoppenUit(true);
+
+            // Keeper kiest willekeurige hoek
+            const keeperKeuze = opties[Math.floor(Math.random() * opties.length)];
+
+            const bal = document.getElementById('bal');
+            const keeper = document.getElementById('keeper');
+            const bericht = document.getElementById('bericht');
+
+            // Beweeg bal
+            bal.style.bottom = '210px';
+            if (richting === 'links') bal.style.left = '25%';
+            if (richting === 'midden') bal.style.left = '50%';
+            if (richting === 'rechts') bal.style.left = '75%';
+
+            // Beweeg keeper
+            if (keeperKeuze === 'links') keeper.style.left = '20%';
+            if (keeperKeuze === 'midden') keeper.style.left = '50%';
+            if (keeperKeuze === 'rechts') keeper.style.left = '80%';
+
+            setTimeout(() => {
+                if (richting === keeperKeuze) {
+                    bericht.innerText = "GESTOPT DOOR DE KEEPER!";
+                    bericht.style.color = "#ff3b30";
+                } else {
+                    goals++;
+                    document.getElementById('goals').innerText = goals;
+                    bericht.innerText = "GOAAAAL! Wat een schot!";
+                    bericht.style.color = "#00ff87";
+                }
+
+                // Zet bal en keeper terug na 1.2 seconden
+                setTimeout(() => {
+                    bal.style.bottom = '25px';
+                    bal.style.left = '50%';
+                    keeper.style.left = '50%';
+
+                    if (schoten >= 5) {
+                        bericht.innerText = `Einde! Je scoorde ${goals} van de 5! Klik op een knop om opnieuw te spelen.`;
+                        bericht.style.color = "#ffffff";
+                    } else {
+                        bericht.innerText = "Kies je volgende hoek!";
+                        bericht.style.color = "#00ff87";
+                    }
+                    zetKnoppenUit(false);
+                }, 1200);
+            }, 450);
+        }
+
+        function zetKnoppenUit(status) {
+            document.getElementById('btnLinks').disabled = status;
+            document.getElementById('btnMidden').disabled = status;
+            document.getElementById('btnRechts').disabled = status;
+        }
+
+        function resetSpel() {
+            goals = 0;
+            schoten = 0;
+            document.getElementById('goals').innerText = goals;
+            document.getElementById('schoten').innerText = schoten;
+            document.getElementById('bericht').innerText = "Nieuwe reeks! Kies een hoek.";
+        }
+    </script>
 
 </body>
 </html>
